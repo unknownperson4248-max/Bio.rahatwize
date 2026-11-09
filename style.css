@@ -146,3 +146,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Only the box itself opens a link: glow, shine and icon decorations outside the box do not catch taps. */
 .social-link:before,.social-link:after,.social-link *,.social-link *:before,.social-link *:after{pointer-events:none}
 .social-link{pointer-events:auto}
+/* Live wallpaper behind the page: darker shade so names and links stay easy to read; theme colour filters do not tint the video. */
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none;display:block}
+body.live-bg .background{background:#05020d!important;filter:none!important;animation:none!important}
+body.live-bg .background:before{display:none!important}
+body.live-bg.video-loading .background{filter:brightness(.3) saturate(.85)!important}
+body.live-bg .shade{background:linear-gradient(180deg,#03020b40 0%,#03020b80 38%,#03020bb8 100%)!important}
