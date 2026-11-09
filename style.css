@@ -143,3 +143,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .social-link .info{min-width:0;flex:1 1 auto;overflow:hidden}
 .social-link .info strong,.social-link .info small{display:block;max-width:100%;overflow-wrap:break-word;word-break:normal;hyphens:none}
 .social-link .app-icon{flex:none}
+/* Only the box itself opens a link: glow, shine and icon decorations outside the box do not catch taps. */
+.social-link:before,.social-link:after,.social-link *,.social-link *:before,.social-link *:after{pointer-events:none}
+.social-link{pointer-events:auto}
