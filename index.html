@@ -108,6 +108,50 @@ h1{font-size:min(17vw,116px);margin:.2em 0;line-height:1}h1 span{display:inline}
 .still *{transition:none!important}
 @media(min-width:801px){#connect .grid{grid-template-columns:repeat(6,minmax(0,1fr))}#connect .card{grid-column:span 2;padding:clamp(14px,1.5vw,25px);gap:12px}#connect .card:nth-last-child(-n+2){grid-column:span 3}#connect strong{font-size:clamp(19px,2.1vw,30px)}}
 @media(max-width:800px){.hero{min-height:calc(100svh - 144px)}.tools button{width:37px;height:40px}.card{padding:18px}}
+#projects{padding:7vh 0 0;border-top:1px solid #fff2}
+#projects h2{text-align:center;margin:0}
+#orbit{position:relative;isolation:isolate;width:100%;height:min(53vw,735px);margin:0 auto;touch-action:pan-y;user-select:none;cursor:grab}
+#orbit:active{cursor:grabbing}
+.tile{position:absolute;left:50%;top:50%;width:56%;height:auto;aspect-ratio:1.62;border-radius:clamp(10px,1.4vw,25px);padding:clamp(3px,.5vw,7px);background:linear-gradient(145deg,#eee,#444 29%,#aaa 53%,#222 90%);box-shadow:0 0 12px #fff3,0 20px 60px #000b;overflow:hidden;will-change:transform;cursor:inherit;color:white}
+.tile video{width:100%;height:100%;border-radius:inherit;object-fit:cover;pointer-events:none;min-width:0;min-height:0}
+.tile:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 46%,#0004 61%,#030306f5 98%);pointer-events:none}
+.tile span{position:absolute;bottom:6%;z-index:1;left:0;width:100%;color:white;font:500 clamp(20px,3vw,54px)/1 Arial;letter-spacing:-.055em}
+.tile:focus-visible,.tile:hover{outline:2px solid white}
+.transport{display:flex;justify-content:center;align-items:center;gap:14px}
+.transport button,#viewer button{height:44px;width:44px;font:18px Arial}
+#connect{margin:28px auto 42px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;width:fit-content;max-width:100%;border-radius:50px;border:1px solid #ffffff24;background:linear-gradient(120deg,#222226f5,#0f0f11f5);box-shadow:inset 0 1px #fff1,0 14px 32px #0007;padding:7px 14px}
+#connect a{border:0;display:flex;align-items:center;gap:9px;color:#dedde1;width:auto;height:44px;padding:0 14px;border-radius:30px;font:15px Arial}
+#connect a:hover,#connect a:focus-visible{color:white;background:#ffffff14;transform:none}
+#connect svg{width:18px;height:18px}
+#projects .grid{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 30px;padding:24px 0 42px;border-top:1px solid #fff2}
+#projects .card{padding:12px 0;background:none;border:none;gap:11px}
+#projects .card strong{font:600 16px Arial;text-transform:none}
+#projects .card small{display:none}
+#projects .card i,#projects .card:after{color:var(--red)}
+#projects .card i>*{width:24px;height:24px}
+#viewer{padding:0;border:1px solid #fff3;border-radius:18px;width:min(92vw,1000px);background:#101014;color:white}
+#viewer::backdrop{background:#000d}
+#viewer div{display:flex;align-items:center;justify-content:space-between;padding:8px 18px}
+#viewer video{width:100%;display:block;max-height:74svh}
+@media(max-width:800px){
+#orbit{height:83vw;width:110%;margin-left:-5%}
+.tile{width:73%}
+#connect{padding:5px 9px;margin:20px auto 32px}
+#connect a{padding:0;width:44px;justify-content:center}
+#connect span{display:none}
+#connect svg{width:21px;height:21px}
+#projects .grid{gap:4px 18px}
+#projects .card strong{font-size:14px}
+}
+#orbit{height:min(43vw,620px);width:100%;margin:auto}
+.tile{width:53%}
+.tile span:after{content:'';display:inline-block;width:.48em;height:.48em;border-top:.06em solid;border-right:.06em solid;background:linear-gradient(135deg,transparent 45%,white 46% 54%,transparent 55%);margin:0 0 .1em .3em}
+#spin{font-size:0}
+#spin:before{content:'';height:13px;width:5px;border-inline:3px solid}
+#spin[aria-label="Play gallery"]:before{border:7px solid transparent;border-left:11px solid;width:0;height:0;margin-left:10px}
+#dismiss{font-size:0}
+#dismiss:before{content:'×';font:24px Arial}
+@media(max-width:800px){#orbit{height:74vw;width:110%;margin-left:-5%;overflow:clip}.tile{width:68%}}
 </style></head>
 <body id="top">
 <div id="bg"></div><canvas id="dust"></canvas><div id="cursor"></div>
@@ -123,14 +167,19 @@ h1{font-size:min(17vw,116px);margin:.2em 0;line-height:1}h1 span{display:inline}
 <div class="cta"><a href="#projects">My projects <b><svg style="vertical-align:middle" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4L16 16M5 16H16V5"/></svg></b></a><a href="#connect">Connect <b>↓</b></a></div></div>
 <div class="art"><div class="layer"><div class="stripe"></div><div class="photo"><img alt="Rahat Wize" id="portrait" src="/portrait.webp" fetchpriority="high"></div></div><canvas id="gems"></canvas></div>
 </section>
-<div class="base"><a href="#connect"><b>↓</b> Scroll to explore</a><div class="quick"></div></div>
-<section class="links" id="connect"><h2>Let's <span>connect</span></h2><div class="grid"></div></section>
-<section class="links" id="projects"><h2>My <span>projects</span></h2><div class="grid"></div></section>
-<section class="links" id="reel">
-<p class="tag">Wize FF Topup &nbsp; / &nbsp; 00:09</p>
+<section id="projects" aria-label="Projects">
 <h2>My <span>work</span></h2>
-<video aria-label="Wize FF Topup and Free Fire community motion reel" playsinline controls muted preload="none" poster="/cover.jpg" src="/work.mp4" width="1280" height="720"></video>
+<div id="orbit"><button class="tile" aria-label="Watch Wize FF Topup"><video playsinline muted loop preload="metadata" src="/work.mp4"></video><span>Wize FF Topup</span></button>
+<button class="tile" aria-label="Watch RW Identity"><video playsinline muted loop preload="metadata" src="/loop0.mp4"></video><span>RW Identity</span></button>
+<button class="tile" aria-label="Watch Free Fire"><video playsinline muted loop preload="metadata" src="/loop1.mp4"></video><span>Free Fire</span></button>
+<button class="tile" aria-label="Watch Digital Creator"><video playsinline muted loop preload="metadata" src="/loop2.mp4"></video><span>Digital Creator</span></button>
+<button class="tile" aria-label="Watch Rahat Wize"><video playsinline muted loop preload="metadata" src="/loop3.mp4"></video><span>Rahat Wize</span></button>
+</div>
+<div class="transport"><button id="previous" aria-label="Previous video">←</button><button id="spin" aria-label="Pause gallery">Ⅱ</button><button id="next" aria-label="Next video">→</button></div>
+<nav id="connect" class="quick" aria-label="Contact"></nav>
+<div class="grid"></div>
 </section>
+<dialog id="viewer" aria-labelledby="filmTitle"><div><strong id="filmTitle"></strong><button id="dismiss" aria-label="Close">✕</button></div><video controls playsinline muted loop></video></dialog>
 </main>
 <footer><span id="credit"></span><a href="#top">Back to top ↑</a></footer>
 </div>
@@ -239,26 +288,86 @@ async function render(){
   setTimeout(()=>card.style.transitionDelay='',delay+600);delay+=110;
  }
  });
- const movie=$('video');let started=false;
- new IntersectionObserver(([entry])=>{
-   if(entry.intersectionRatio<.2)movie.pause();
-   else if(entry.intersectionRatio>=.55&&!paused&&!started){started=true;movie.play().catch(()=>{})}
- },{threshold:[.2,.55]}).observe(movie);
  for(const item of conf.links||[]){
   const href=safeURL(item.url);if(!href||item.visible===false||item.enabled===false)continue;
   const brand=item.brand||item.name,social=['Facebook','Instagram','TikTok','WhatsApp','Telegram','YouTube','Twitter','Discord','LinkedIn','X'].includes(brand);
   const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';
   const icon=document.createElement('i');icon.append(renderIcon(brand,item.icon));
-  if(social){let q=a.cloneNode();q.setAttribute('aria-label',item.name);q.append(icon.firstChild.cloneNode(true));$('.quick').append(q)}
+  if(social){let q=a.cloneNode();q.setAttribute('aria-label',item.name);q.append(icon.firstChild.cloneNode(true));let text=document.createElement('span');text.textContent=brand;q.append(text);$('.quick').append(q);continue}
   if(safeURL(item.image)){let img=new Image();img.alt='';img.onload=()=>icon.replaceChildren(img);img.src=safeURL(item.image)}
   const label=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');
   title.textContent=item.name.replace(/^DIMOND TOPUP WEBSITE$/i,'Diamond top-up').replace(/^FF ID BUY SELL$/i,'Free Fire ID Buy & Sell');
   sub.textContent=(item.sub||'').replace("What's app Group",'WhatsApp group');
   label.append(title,sub);a.append(icon,label);a.className='card';
-  $(social?'#connect .grid':'#projects .grid').append(a);
+  $('#projects .grid').append(a);
   if(!paused){a.classList.add('hidden');observer.observe(a)}
  }
 }
+function createGallery(){
+ const stage=$('#orbit'),dialog=$('#viewer'),player=$('#viewer video'),play=$('#spin');
+ const tiles=[...stage.querySelectorAll('.tile')],step=2*Math.PI/tiles.length;
+ let angle=0,target=null,visible=false,drag=null,stopped=false,suppress=false,stamp=0,raf;
+ function layout(){
+  const mobile=innerWidth<=800;
+  tiles.forEach((card,i)=>{
+   const a=angle+i*step,depth=(1+Math.cos(a))/2,side=Math.sin(a);
+   const x=side*(mobile?34:33),y=-(1-depth)*(mobile?32:32)+9;
+   card.style.transform='translate(-50%,-50%) translate('+x*stage.clientWidth/100+'px,'+y*stage.clientHeight/100+'px) perspective(950px) rotateY('+(-side*33)+'deg) scale('+(0.49+depth*.51)+')';
+   card.style.filter='brightness('+(0.28+.72*depth**3)+')';
+   card.style.zIndex=Math.round(depth*100);
+  });
+ }
+ function tick(now){
+  const dt=Math.max(0,Math.min(60,now-stamp));stamp=now;
+  if(!drag){
+   if(target!==null){
+    angle+=(target-angle)*(1-Math.exp(-dt/110));
+    if(Math.abs(target-angle)<.003){angle=target;target=null}
+   }else if(!stopped&&!paused)angle-=dt*2*Math.PI/48000;
+  }
+  layout();
+  if(target!==null||(!stopped&&!paused&&!drag))raf=requestAnimationFrame(tick);
+ }
+ function sync(){
+  cancelAnimationFrame(raf);
+  const on=visible&&!document.hidden&&!dialog.open;
+  play.textContent=stopped||paused?'▶':'Ⅱ';
+  play.setAttribute('aria-label',stopped||paused?'Play gallery':'Pause gallery');
+  for(const tile of tiles){
+   const v=tile.querySelector('video');
+   if(on&&!paused&&!stopped){v.muted=true;v.play().catch(()=>{})}else v.pause();
+  }
+  if(on){stamp=performance.now();raf=requestAnimationFrame(tick)}
+ }
+ play.onclick=()=>{if(paused){stopped=false;$('#motion').click()}else stopped=!stopped;sync()};
+ $('#motion').addEventListener('click',()=>{stopped=false;sync()});
+ function shift(dir){
+  target=(Math.round((target??angle)/step)+dir)*step;
+  if(paused){angle=target;target=null;layout()}
+  sync();
+ }
+ $('#previous').onclick=()=>shift(1);$('#next').onclick=()=>shift(-1);
+ stage.onpointerdown=e=>{if(e.isPrimary&&e.button===0){target=null;suppress=false;drag=[e.clientX,angle,e.pointerId]}};
+ stage.onpointermove=e=>{
+  if(!drag||drag[2]!==e.pointerId)return;
+  const dx=e.clientX-drag[0];
+  if(Math.abs(dx)>6||suppress){suppress=true;stage.setPointerCapture(e.pointerId);angle=drag[1]+dx*3/stage.clientWidth;layout()}
+ };
+ stage.onpointerup=stage.onpointercancel=()=>{if(!drag)return;drag=null;if(suppress)shift(0);else sync()};
+ tiles.forEach(card=>card.onclick=e=>{
+  if(suppress&&e.detail)return;
+  const clip=card.querySelector('video');
+  $('#filmTitle').textContent=card.querySelector('span').textContent;
+  player.src=clip.src;player.currentTime=clip.currentTime;dialog.showModal();sync();player.play().catch(()=>{});
+ });
+ $('#dismiss').onclick=()=>dialog.close();
+ dialog.onclose=()=>{player.pause();player.removeAttribute('src');player.load();sync()};
+ addEventListener('resize',layout);
+ document.addEventListener('visibilitychange',sync);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(stage);
+ layout();sync();
+}
+createGallery();
 render();
 </script></body></html>
 
