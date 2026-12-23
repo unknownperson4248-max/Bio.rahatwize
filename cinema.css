@@ -16,12 +16,12 @@ nav{gap:clamp(20px,4vw,70px);font-size:14px}
 #motion:hover{background:#ffffff18}
 .paused #motion i{border:7px solid transparent;border-left:10px solid;width:0;height:0;margin-left:10px}
 #hero{position:relative;isolation:isolate;overflow:hidden;padding:7vh var(--edge) 10vh;display:flex;align-items:center;min-height:max(650px,calc(100svh - 90px))}
-.copy{position:relative;z-index:1;pointer-events:none}
+.copy{max-width:100%;position:relative;z-index:1;pointer-events:none}
 .copy a{pointer-events:auto}
 .eyebrow,.footline,.project small,footer{font:500 11px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.14em}
 .eyebrow{justify-content:flex-start;gap:12px;color:#cccace}
 .eyebrow i{width:25px;height:2px;background:var(--red)}
-h1{font-size:clamp(90px,min(14.8vw,22vh),270px);margin:26px 0 20px;line-height:.98}
+h1{overflow-wrap:anywhere;font-size:clamp(90px,min(14.8vw,22vh),270px);margin:26px 0 20px;line-height:.98}
 h1 span{display:block;color:var(--red)}
 .copy p{font-size:clamp(14px,1.35vw,22px);color:#c6c4ca;margin:0 0 30px}
 .action{background:var(--red);width:max-content;gap:32px;padding:14px 21px;border-radius:6px;color:#08080b;font-weight:700;font-size:15px}
@@ -62,7 +62,7 @@ header{height:70px}nav{gap:16px;font-size:13px}.mark{font-size:26px}
 #hero{display:block;min-height:max(620px,calc(100svh - 70px));padding-top:32px}
 h1{font-size:min(24vw,18svh,117px);margin:16px 0}
 .eyebrow{font-size:10px}.copy p{font-size:13px;margin:0}
-.action{position:absolute;top:max(496px,calc(100svh - 192px));width:100%;justify-content:center}
+.action{position:absolute;top:max(470px,calc(100svh - 184px));width:100%;justify-content:center}
 .art{background:radial-gradient(ellipse 60% 30% at 55% 60%,#69051670,transparent)}
 .footline{display:none}
 #about,#projects,#links{grid-template-columns:1fr;gap:0}
