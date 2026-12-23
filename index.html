@@ -198,6 +198,43 @@ html{scroll-padding-bottom:110px}
 #projects{scroll-margin-top:0}
 @media(max-width:850px){#connect span{display:none}#connect a{width:44px;padding:0;justify-content:center}}
 @media(max-width:800px){.hero{min-height:calc(100svh - 160px);gap:18px;padding:20px 0}.art{width:min(79vw,39svh,420px)}}
+@font-face{font-family:Space;src:url(/space.ttf) format('truetype');font-weight:700;font-display:swap}
+#name{font:700 clamp(80px,min(11.9vw,18vh),174px)/.87 Space,Arial,sans-serif;letter-spacing:-.088em;transform:none;text-transform:none;text-shadow:none;margin:.13em 0 .24em -.05em}
+#name span{animation:none;letter-spacing:-.083em;text-shadow:none}
+#name span:after{content:'';display:inline-block;width:.147em;height:.147em;margin-left:.064em;background:#fff;border-radius:100%;animation:dot 4s infinite}
+@keyframes dot{0%,55%,100%{transform:translateY(0)}68%{transform:translateY(-.21em)}78%{transform:translateY(0)}86%{transform:translateY(-.07em)}}
+#roles{letter-spacing:.015em;font-size:clamp(15px,1.35vw,21px);line-height:1.55;color:#e3dee1}
+#roles i{display:inline-block;margin:0 .68em;width:.3em;height:.3em;background:#ff354d;border-radius:100%;vertical-align:middle}
+.art{perspective:1200px}
+.layer{inset:1% 11%;border-radius:8%;background:linear-gradient(145deg,#fff9,#fff1 28%,#64111f 73%,#ff6477);box-shadow:0 40px 65px #000b,0 0 46px #fd102220;isolation:auto}
+.layer:before,.layer:after,.photo,.stripe{clip-path:none;inset:auto;transform:none}
+.layer:before{inset:0;border-radius:inherit;background:linear-gradient(150deg,#37141b,#0d0a0c);border:1px solid #ff334f9c;transform:translateZ(-26px) rotateZ(-6deg);box-shadow:0 12px 44px #f5072428}
+.layer:after{inset:2px;background:#141115;border-radius:inherit;transform:translateZ(1px)}
+.photo{inset:2.2% 2.8%;transform:translateZ(3px);overflow:hidden;border-radius:7%;background:#151314}
+.photo img{object-position:center 34%;filter:none;display:block}
+.photo:after{background:linear-gradient(transparent 69%,#020103ba);mix-blend-mode:normal}
+.photo:before,.opening .photo:before{background:linear-gradient(115deg,transparent 40%,#fff2 50%,transparent 60%);animation:sheen 7s 2.7s infinite}
+@keyframes sheen{0%{transform:translateX(-100%)}22%,100%{transform:translateX(100%)}}
+.stripe{inset:-1px;border-radius:inherit;transform:translateZ(2px);overflow:hidden;background:none;pointer-events:none}
+.stripe:before{content:'';position:absolute;inset:-40%;background:conic-gradient(transparent 72%,#fe2448 84%,#fff 89%,transparent 90%);animation:orbitLight 7s linear infinite}
+.stripe:after{content:'';position:absolute;inset:3px;background:#120f12;border-radius:inherit}
+@keyframes orbitLight{to{transform:rotate(360deg)}}
+.signature{position:absolute;bottom:6%;left:9%;transform:translateZ(12px);font:700 clamp(15px,2.1vw,30px) Space,Arial;letter-spacing:-.09em;color:white}
+.signature b{color:#ff334b}
+.ticks{position:absolute;bottom:7%;right:9%;width:18%;height:3.3%;transform:translateZ(12px) skew(-16deg);background:repeating-linear-gradient(90deg,white 0 2px,transparent 2px 6px);opacity:.7}
+@media(max-width:800px){
+ #name{font-size:min(15.6vw,89px);line-height:1.06;margin:0 auto .14em}
+ #name span{display:inline}
+ #roles{font-size:clamp(12px,3.55vw,16px)}
+ .art{width:min(87vw,43svh,440px)}
+ .hero{gap:26px}
+}
+.layer:after{display:none}
+.photo{z-index:4}
+.stripe{z-index:2}
+.signature,.ticks{z-index:5}
+#gems{z-index:6}
+@media(max-width:800px){#gems{width:111%;height:111%;inset:-5.5%}}
 </style></head>
 <body id="top" class="opening">
 <div id="intro" aria-hidden="true"><div>Welcome to my <em>portfolio</em></div></div>
@@ -210,9 +247,9 @@ html{scroll-padding-bottom:110px}
 <section class="hero">
 <div class="copy"><p class="tag" id="bio"></p>
 <h1 id="name">Rahat <span>Wize</span></h1>
-<p id="roles">Gamer · Digital Creator · WIZE FF TOPUP</p>
+<p id="roles">Web Developer · Influencer · Entrepreneur</p>
 <div class="cta"><a href="#projects">My projects <b><svg style="vertical-align:middle" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4L16 16M5 16H16V5"/></svg></b></a><a href="#connect">Connect <b>↓</b></a></div></div>
-<div class="art"><div class="layer"><div class="stripe"></div><div class="photo"><img alt="Rahat Wize" id="portrait" src="/portrait.webp" fetchpriority="high"></div></div><canvas id="gems"></canvas></div>
+<div class="art"><div class="layer"><div class="stripe"></div><div class="photo"><img alt="Rahat Wize" id="portrait" src="/portrait.webp" fetchpriority="high"></div><div class="signature" aria-hidden="true">R<b>W</b></div><div class="ticks" aria-hidden="true"></div></div><canvas id="gems"></canvas></div>
 </section>
 <nav id="connect" class="quick" aria-label="Contact"></nav>
 <section id="projects" aria-label="Projects">
@@ -232,7 +269,7 @@ html{scroll-padding-bottom:110px}
 <footer><span id="credit"></span><a href="#top">Back to top ↑</a></footer>
 </div>
 <script>
-const defaults={name:"RAHAT WIZE",bio:"Welcome to my official profile. I love gaming, digital creativity and connecting with awesome people around the world.",headerBio:"Dream · Play · Grow",footerCredit:"Powered by RAHAT WIZE",photo:"/assets/rahat-profile.webp",background:"/assets/anime-background.webp",logo:"",links:[{name:"WIZE FF TOPUP",sub:"Official Website",url:"https://wizefftopup.com",color:"#e62bfa",icon:"🌐"},{name:"FREE FIRE ID BUY–SELL",sub:"Buy or Sell Free Fire IDs",url:"",color:"#ff713a",icon:"🎮"},{name:"Facebook",sub:"Follow Me",url:"",color:"#168eff",icon:"f"},{name:"Telegram",sub:"Join Channel",url:"",color:"#00cfff",icon:"➤"},{name:"TikTok",sub:"Watch My Videos",url:"",color:"#f122bd",icon:"♪"},{name:"Instagram",sub:"Follow Me",url:"",color:"#f254ba",icon:"◎"},{name:"WhatsApp",sub:"Chat With Me",url:"",color:"#05dba0",icon:"☎"},]};const brandIcons={
+const defaults={name:"RAHAT WIZE",bio:"Welcome to my official profile. I love gaming, digital creativity and connecting with awesome people around the world.",headerBio:"Web Developer · Influencer · Entrepreneur",footerCredit:"Powered by RAHAT WIZE",photo:"/assets/rahat-profile.webp",background:"/assets/anime-background.webp",logo:"",links:[{name:"WIZE FF TOPUP",sub:"Official Website",url:"https://wizefftopup.com",color:"#e62bfa",icon:"🌐"},{name:"FREE FIRE ID BUY–SELL",sub:"Buy or Sell Free Fire IDs",url:"",color:"#ff713a",icon:"🎮"},{name:"Facebook",sub:"Follow Me",url:"",color:"#168eff",icon:"f"},{name:"Telegram",sub:"Join Channel",url:"",color:"#00cfff",icon:"➤"},{name:"TikTok",sub:"Watch My Videos",url:"",color:"#f122bd",icon:"♪"},{name:"Instagram",sub:"Follow Me",url:"",color:"#f254ba",icon:"◎"},{name:"WhatsApp",sub:"Chat With Me",url:"",color:"#05dba0",icon:"☎"},]};const brandIcons={
 "WIZE FF TOPUP":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.4 4.6 3.4 13.4 0 18M12 3c-3.4 4.6-3.4 13.4 0 18"/>',
 "Facebook":'<path fill="currentColor" stroke="none" d="M15.2 21v-7.7h2.6l.4-3.1h-3V8.2c0-.9.3-1.5 1.6-1.5h1.6V3.9a22 22 0 0 0-2.3-.1c-2.4 0-4.1 1.5-4.1 4.2v2.2H9.3v3.1H12V21z"/>',
 "Telegram":'<path fill="currentColor" stroke="none" d="m21.3 4.8-3.4 15.6c-.2 1.1-.9 1.4-1.8.9l-5.1-3.8-2.4 2.3c-.3.3-.6.6-1.1.6l.4-5.1L17 7.2c.4-.4-.1-.6-.6-.3L5.3 14l-4.7-1.5c-1-.3-1-1 .2-1.5L19.2 3.9c.9-.3 2.5.2 2.1.9z"/>',
@@ -243,6 +280,7 @@ const defaults={name:"RAHAT WIZE",bio:"Welcome to my official profile. I love ga
 };const renderIcon=(label,fallback)=>{let paths=brandIcons[label];if(!paths)return document.createTextNode(fallback||'✦');let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.9');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');svg.innerHTML=paths;return svg};const byId=x=>document.getElementById(x);const safeURL=u=>{if(typeof u!=='string'||!u.trim())return '';try{let v=new URL(u,location.href);return ['https:','http:'].includes(v.protocol)?v.href:''}catch{return ''}};
 const $=s=>document.querySelector(s),root=document.documentElement;
 function writeName(name){
+ if(/^rahat wize$/i.test(name))name='Rahat Wize';
  const node=$('#name');
  if(node.getAttribute('aria-label')===name)return;
  node.setAttribute('aria-label',name);
@@ -323,7 +361,7 @@ function draw(now=performance.now()){
   d.globalAlpha=.22+z*.55;
   d.fillRect((x+Math.sin(clock*.34+z*20)*.012)*dust.width,((y+1-(clock*(.012+z*.02))%1)%1)*dust.height,1+z*2,1+z*2);
  }
- [[.22,.28,.044],[.87,.69,.067],[.13,.77,.024],[.88,.15,.025],[.65,.91,.032]].forEach(([x,y,r],i)=>{
+ [[.17,.23,.034],[.84,.71,.05],[.16,.85,.02],[.82,.11,.025]].forEach(([x,y,r],i)=>{
   let t=clock*.75+i*5;
   crystal(w*(x+.023*Math.cos(t)+mx*r),w*(y+.038*Math.sin(t)+my*r),w*r,t);
  });
@@ -332,7 +370,9 @@ addEventListener('resize',resize);resize();
 async function render(){
  const conf={...defaults,...await config};
  writeName((conf.name||defaults.name).trim());
- $('#roles').textContent=conf.headerBio||'';
+ const roles=$('#roles');
+ if(conf.headerBio&&!/^Gamer\s*·\s*Digital Creator\s*·\s*WIZE FF TOPUP$/i.test(conf.headerBio.trim()))roles.textContent=conf.headerBio;
+ roles.replaceChildren(...roles.textContent.split('·').flatMap((t,i)=>i?[document.createElement('i'),t.trim()]:[t.trim()]));
  $('#bio').textContent=(conf.bio||'').replace(/Portfilo/i,'portfolio').replace(/\s*\|\s*$/,'');
  if(/^welcome to my (official )?(portfolio|profile)\.?$/i.test($('#bio').textContent.trim()))$('#bio').textContent='';
  $('#credit').textContent=conf.footerCredit||'';
