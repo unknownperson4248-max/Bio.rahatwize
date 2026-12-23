@@ -85,6 +85,29 @@ h1{font-size:min(17vw,116px);margin:.2em 0;line-height:1}h1 span{display:inline}
 }
 @media(max-width:380px){nav{gap:9px}.cta{gap:12px}#roles{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}#intro{display:none}}
+#intro{background:radial-gradient(ellipse at center,#30050c,#09090b 67%);color:white;font-size:clamp(24px,6.6vw,104px);letter-spacing:.015em}
+#intro:after{background:var(--red)}
+.art{transform-style:preserve-3d}
+.opening .layer{animation:deal 1.26s .56s cubic-bezier(.18,.76,.26,1) both}
+@keyframes deal{
+ 0%{opacity:0;transform:translate3d(-38%,5%,-540px) rotateY(-240deg) rotateZ(-14deg)}
+ 22%{opacity:1}
+ 74%{transform:translateZ(32px) rotateY(12deg) rotateZ(2deg)}
+ 100%{transform:none}
+}
+.opening .copy{animation:arrive .7s 1.12s both}
+.opening #gems{animation:arrive .75s 1s both}
+@keyframes arrive{from{opacity:0;transform:translateY(25px)}}
+.photo{backface-visibility:hidden}
+.photo img{object-position:50% 25%}
+.photo:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(112deg,transparent 37%,#fff5 49%,transparent 61%);transform:translateX(-110%);pointer-events:none}
+.opening .photo:before{animation:shine 1s 1.25s}
+@keyframes shine{to{transform:translateX(110%)}}
+#reel video{display:block;width:100%;height:auto;background:black;border:1px solid #ffffff24;border-radius:12px}
+#reel .tag{margin-bottom:20px}
+.still *{transition:none!important}
+@media(min-width:801px){#connect .grid{grid-template-columns:repeat(6,minmax(0,1fr))}#connect .card{grid-column:span 2;padding:clamp(14px,1.5vw,25px);gap:12px}#connect .card:nth-last-child(-n+2){grid-column:span 3}#connect strong{font-size:clamp(19px,2.1vw,30px)}}
+@media(max-width:800px){.hero{min-height:calc(100svh - 144px)}.tools button{width:37px;height:40px}.card{padding:18px}}
 </style></head>
 <body id="top">
 <div id="bg"></div><canvas id="dust"></canvas><div id="cursor"></div>
@@ -98,11 +121,16 @@ h1{font-size:min(17vw,116px);margin:.2em 0;line-height:1}h1 span{display:inline}
 <h1 id="name">Rahat <span>Wize</span></h1>
 <p id="roles">Gamer · Digital Creator · WIZE FF TOPUP</p>
 <div class="cta"><a href="#projects">My projects <b><svg style="vertical-align:middle" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4L16 16M5 16H16V5"/></svg></b></a><a href="#connect">Connect <b>↓</b></a></div></div>
-<div class="art"><div class="layer"><div class="stripe"></div><div class="photo"><img alt="Rahat Wize" id="portrait" fetchpriority="high"></div></div><canvas id="gems"></canvas></div>
+<div class="art"><div class="layer"><div class="stripe"></div><div class="photo"><img alt="Rahat Wize" id="portrait" src="/portrait.webp" fetchpriority="high"></div></div><canvas id="gems"></canvas></div>
 </section>
-<div class="base"><a href="#projects"><b>↓</b> Scroll to explore</a><div class="quick"></div></div>
-<section class="links" id="projects"><h2>My <span>projects</span></h2><div class="grid"></div></section>
+<div class="base"><a href="#connect"><b>↓</b> Scroll to explore</a><div class="quick"></div></div>
 <section class="links" id="connect"><h2>Let's <span>connect</span></h2><div class="grid"></div></section>
+<section class="links" id="projects"><h2>My <span>projects</span></h2><div class="grid"></div></section>
+<section class="links" id="reel">
+<p class="tag">Wize FF Topup &nbsp; / &nbsp; 00:09</p>
+<h2>My <span>work</span></h2>
+<video aria-label="Wize FF Topup and Free Fire community motion reel" playsinline controls muted preload="none" poster="/cover.jpg" src="/work.mp4" width="1280" height="720"></video>
+</section>
 </main>
 <footer><span id="credit"></span><a href="#top">Back to top ↑</a></footer>
 </div>
@@ -124,6 +152,8 @@ let paused=matchMedia('(prefers-reduced-motion: reduce)').matches, theme=0;
 try{paused=paused||localStorage.rwPaused==='yes';theme=Number(localStorage.rwAccent)||0}catch{}
 function controls(){
  root.className=['','ice','rose'][theme]||'';
+ document.body.classList.toggle('still',paused);
+ if(paused){document.body.classList.remove('opening');$('#intro')?.remove();$('video').pause();document.querySelectorAll('.hidden').forEach(el=>el.classList.remove('hidden'))}
  $('#motion').textContent=paused?'▶':'Ⅱ';
  $('#motion').setAttribute('aria-label',paused?'Play animation':'Pause animation');
 }
@@ -131,6 +161,12 @@ controls();
 $('#motion').onclick=()=>{paused=!paused;controls();draw();try{localStorage.rwPaused=paused?'yes':'no'}catch{}};
 $('#theme').onclick=()=>{theme=(theme+1)%3;controls();draw();try{localStorage.rwAccent=theme}catch{}};
 const art=$('.art'),layer=$('.layer'),cursor=$('#cursor');
+art.addEventListener('pointermove',e=>{
+ if(paused||e.pointerType!=='touch')return;
+ const box=art.getBoundingClientRect();
+ layer.style.transform='rotateY('+((e.clientX-box.left)/box.width-.5)*30+'deg)';
+});
+art.addEventListener('pointerup',()=>layer.style.transform='');
 let mx=0,my=0,clock=0,frame,last=0;
 addEventListener('pointermove',e=>{
  if(paused||e.pointerType==='touch')return;
@@ -183,20 +219,33 @@ function draw(now=performance.now()){
 addEventListener('resize',resize);resize();
 async function render(){
  const conf={...defaults,...await config};
- if(!paused&&conf.introEnabled!==false&&performance.now()<900){
-  const intro=document.createElement('div');intro.id='intro';intro.textContent='RW';intro.setAttribute('aria-hidden','true');document.body.append(intro);setTimeout(()=>intro.remove(),1150);
+ if(!paused&&conf.introEnabled!==false&&!location.hash&&!scrollY&&performance.now()<1500){
+  const intro=document.createElement('div');intro.id='intro';intro.textContent='Welcome to my portfolio';document.body.classList.add('opening');intro.setAttribute('aria-hidden','true');document.body.append(intro);setTimeout(()=>intro.remove(),1080);setTimeout(()=>document.body.classList.remove('opening'),2300);
  }
  const n=(conf.name||defaults.name).trim().split(/\s+/),end=document.createElement('span');
  end.textContent=n.pop();$('#name').replaceChildren(n.join(' ')+' ',end);
  $('#roles').textContent=conf.headerBio||'';
  $('#bio').textContent=(conf.bio||'').replace(/Portfilo/i,'portfolio').replace(/\s*\|\s*$/,'');
  $('#credit').textContent=conf.footerCredit||'';
- $('#portrait').alt=conf.name;$('#portrait').src=safeURL(conf.photo)||defaults.photo;
+ $('#portrait').alt=conf.name;if(conf.photo && conf.photo!=="/media/uploads/41a1736e-29aa-48ea-b1ae-7f3e0ec0829f.png" && conf.photo!==defaults.photo && safeURL(conf.photo))$('#portrait').src=safeURL(conf.photo);
  if(safeURL(conf.logo)){const logo=new Image();logo.src=safeURL(conf.logo);logo.alt=conf.name;$('.mark').replaceChildren(logo)}
  if(conf.background!==defaults.background&&safeURL(conf.background))$('#bg').style.setProperty('--wall','url("'+safeURL(conf.background)+'")');
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hidden');observer.unobserve(e.target)}}));
+ const observer=new IntersectionObserver(entries=>{
+ let delay=0;
+ for(const e of entries)if(e.isIntersecting){
+  const card=e.target;
+  card.style.transitionDelay=delay+'ms';
+  card.classList.remove('hidden');observer.unobserve(card);
+  setTimeout(()=>card.style.transitionDelay='',delay+600);delay+=110;
+ }
+ });
+ const movie=$('video');let started=false;
+ new IntersectionObserver(([entry])=>{
+   if(entry.intersectionRatio<.2)movie.pause();
+   else if(entry.intersectionRatio>=.55&&!paused&&!started){started=true;movie.play().catch(()=>{})}
+ },{threshold:[.2,.55]}).observe(movie);
  for(const item of conf.links||[]){
-  const href=safeURL(item.url);if(!href)continue;
+  const href=safeURL(item.url);if(!href||item.visible===false||item.enabled===false)continue;
   const brand=item.brand||item.name,social=['Facebook','Instagram','TikTok','WhatsApp','Telegram','YouTube','Twitter','Discord','LinkedIn','X'].includes(brand);
   const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';
   const icon=document.createElement('i');icon.append(renderIcon(brand,item.icon));
@@ -212,3 +261,4 @@ async function render(){
 }
 render();
 </script></body></html>
+
