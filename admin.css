@@ -21,3 +21,11 @@ input::placeholder,textarea::placeholder{color:#92829f}
 
 
 select{display:block;width:100%;margin-top:8px;padding:13px 15px;border:1px solid #402c54;border-radius:11px;background:#0c0815;color:#f1e7ff;font:inherit}select:focus-visible{outline:2px solid #77e8ff;outline-offset:2px}#addLink{margin:8px 0 24px}
+
+
+.clip-row{display:grid;grid-template-columns: minmax(150px,30%) minmax(0,1fr);align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid #8885}
+.clip-row video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#101014;border-radius:12px}
+.clip-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.clip-actions label.button{cursor:pointer;margin:0}
+.clip-actions input[hidden]{display:none}
+@media(max-width:700px){.clip-row{grid-template-columns:minmax(0,1fr)}}
