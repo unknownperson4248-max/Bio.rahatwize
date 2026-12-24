@@ -253,6 +253,20 @@ html{scroll-padding-bottom:110px}
 #orbit .tile span{pointer-events:none}
 #projects .card .ff-mark{width:26px;height:29px;border-radius:0}
 @media(max-width:800px){#name{font-size:min(12.6vw,89px);line-height:1.04}}
+/* Keep the name and portrait together on narrow screens. */
+@media(max-width:800px){
+ .hero{display:grid;grid-template-columns:52% 48%;gap:0;min-height:0;padding:clamp(34px,10vw,62px) 0 0;margin-bottom:clamp(46px,12vw,80px)}
+ .hero .copy{display:contents}
+ .hero #bio{grid-column:1/-1;grid-row:1;text-align:center;margin:0 0 22px}
+ .hero #name{grid-column:1;grid-row:2;min-width:0;width:100%;margin:0;text-align:left;font-size:13.4vw;line-height:1;overflow-wrap:normal}
+ .hero #name span{display:block}
+ .hero .art{grid-column:2;grid-row:2;width:110%;justify-self:center;right:auto}
+ .hero #roles,.hero .cta{grid-column:1/-1;text-align:center}
+ .hero #roles{grid-row:3;margin:clamp(20px,5vw,36px) 0 0;font-size:clamp(11px,3.35vw,18px)}
+ .hero #roles i{margin:0 .45em}
+ .hero .cta{grid-row:4;justify-content:center;margin-top:18px}
+ .opening .hero .copy>*{animation:arrive .7s 2.16s both}
+}
 </style></head>
 <body id="top" class="opening">
 <div id="intro" aria-hidden="true"><div>Welcome to my <em>portfolio</em></div></div>
